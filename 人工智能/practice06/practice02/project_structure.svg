@@ -1,0 +1,19 @@
+digraph project_structure {
+    rankdir=TB;
+    node [shape=ellipse];
+    
+    // Main entry point
+    main.py [label="main.py\n  - run_cli()\n  - run_web()\n  - chat_with_bot()\n  - clear_chat()\n  - respond()\n  - save_conversation()\n  - load_conversation()\n  - compress_conversation()", style=filled, fillcolor=lightblue];
+    
+    // Chatbot core module
+    chatbot.py [label="chatbot.py\n  - AIChatBot class\n  - Functions:\n    * __init__\n    * add_system_message\n    * _get_conversation_length\n    * _get_dialogue_rounds\n    * _should_compress\n    * _compress_conversation\n    * _build_compress_prompt\n    * _generate_summary\n    * chat\n    * switch_model\n    * get_available_models", style=filled, fillcolor=lightgreen];
+    
+    // Test modules
+    test_curl.py [label="test_curl.py\n  - Basic curl testing", style=filled, fillcolor=pink];
+    test_curl_simple.py [label="test_curl_simple.py\n  - test_curl function", style=filled, fillcolor=pink];
+    
+    // Connections
+    main.py -> chatbot.py [style=bold, color=blue];
+    main.py -> test_curl.py [style=dashed, color=gray];
+    main.py -> test_curl_simple.py [style=dashed, color=gray];
+}
